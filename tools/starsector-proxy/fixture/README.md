@@ -1,5 +1,65 @@
 # Protected Starsector fixture tooling
 
+`neutral-admission.mjs` / `neutral-admission.ps1` provide a separate **in-memory
+metadata preflight**, not a new fixture binding or receipt. The APIs are
+`validateNeutralAdmissionMetadata` (raw UTF8 Buffer) and
+`Test-NeutralAdmissionMetadata -Json` (raw JSON string). The RC8 profile for
+`NEUTRAL_ACK32_METADATA_PREFLIGHT_V1` has exactly schemaVersion(1), kind,
+profile(`NEUTRAL_ACK32_TOT_NEX_V1`), gameVersion(`0.98a-RC8`),
+protocol(`neutral-probe-v1-ack32`), host, mods, save and authority. Host has exactly
+path(`diagnostic/nf-sidecar.exe`), bytes(1..64MiB), lowercase sha256 and sourceCommit;
+mods contains exactly the recipe's six dependencies plus near_future_probe0.1.0,
+each with only id/version. Save has compressed=false and nativeCreatedProof=false;
+authority has artifactReuse/staging/seed/launch/native, all false. Raw JSON is
+bounded to16KiB with at most one leading BOM; unknown, duplicate/ambiguous or
+coercible fields refuse. Compressed
+metadata refuses without transforming a config or XML file.
+
+The PowerShell reader and parity fixture require pwsh/PowerShell 7 with
+System.Text.Json. Windows PowerShell 5.1 compatibility is not claimed; no shim or
+additional dependency is supplied.
+
+The readers validate declarations only: no file is opened or hashed, no clean
+provenance is verified, and no preparation/staging/process/native action occurs.
+Even matching historical hashes, old CI or self-authored clean JSON cannot clear
+artifact reuse. Every successful result is validation-only with trust unestablished
+and artifact/staging/seed/launch/native authority false. Existing bindings1–3,
+recipe transforms/receipts and runtime consumers are unchanged; preparation still
+rejects this record before effects. Clean/trusted artifact admission, genuine
+native-created seed provenance, current loaded frontend/finite caller authority,
+modded scenes and ordinary exit remain separate held gates. Synthetic contract
+cases are source only until run on a separately approved clean runner.
+
+`NEUTRAL_ACK32_RC10_SYNTHETIC_V1` uses that same metadata preflight kind, host,
+protocol, save shape and false authority fields. It requires game version
+`0.98.5a-RC10`, plus two additional closed fields:
+
+- `api` declares only `kind: SYNTHETIC_STOCK_API` and `gameVersion: 0.98.5a-RC10`.
+- `companion` declares only `id: nf_test_rc10_companion`, `version: 0.0.0-synthetic-rc10`
+  and `gameVersion: 0.98.5a-RC10`.
+
+Its exact mod rows use the fictional version `0.0.0-synthetic-rc10` and carry
+`id`, `version` and `dependencies`. The core has no dependencies, the content
+depends on the core, and the companion depends on the content. Their IDs are
+`nf_test_rc10_core`, `nf_test_rc10_content` and `nf_test_rc10_companion`.
+Mod row order is immaterial. The RC8 shape retains its original mod closure and
+excludes the RC10 API and companion fields.
+
+| Shared JS and PowerShell 7 preflight case | Expected result |
+| --- | --- |
+| Exact RC8 record | RC8 validation only |
+| Exact synthetic RC10 record with the stock API declaration and matching companion and dependency graph | RC10 validation only |
+| Unknown profile or RC8/RC10 fields, game, companion or mod sets mixed | Refused |
+| Stale or patched API, claimed real API, real ToT version, or missing, duplicate or wrong dependency | Refused |
+| Trust, provenance, seed, staging, launch or native claim, or compressed save | Refused |
+
+Both validation results report artifact trust as unestablished and every authority
+flag as false. The RC10 API and mod declarations are test identities. Real ToT
+compatibility remains unproved. The review identifies a 2.0.2 release label and a
+2.0.1 source manifest, so neither version is represented as an approved RC10 input.
+The recipe, seed reader, preparation and launch paths continue to require their
+existing profiles.
+
 The existing closed no-input focus-failure history also accepts the separately
 recorded capture-first observation shape. Its five calls must remain in their
 original order: doctor, policy status, owned-window lookup, targeted original

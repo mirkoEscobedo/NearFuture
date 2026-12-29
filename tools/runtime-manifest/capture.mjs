@@ -10,8 +10,9 @@ import { parseGameJson, safeJvmFlags } from './metadata.mjs';
  */
 export async function captureInstallation({ gameDir, gameVersion = 'unknown' }) {
   if (!gameDir) throw new Error('MISSING_GAME_DIR: pass --game-dir pointing to your installation.');
-  if (!/^(unknown|[0-9]+\.[0-9]+[a-z]?(?:-RC[0-9]+)?)$/.test(gameVersion))
-    throw new Error('INVALID_GAME_VERSION: use the exact game build (for example 0.98a-RC8).');
+  // Capture the declared build verbatim. Profile admission checks exact identities separately.
+  if (!/^(?:unknown|[0-9]+\.[0-9]+(?:\.[0-9]+)?[a-z]?(?:-RC[0-9]+)?)$/.test(gameVersion))
+    throw new Error('INVALID_GAME_VERSION: use the exact game build (for example 0.98a-RC8 or 0.98.5a-RC10).');
   let root = '';
   try { root = await realpath(gameDir); }
   catch { throw new Error('MISSING_INSTALLATION: --game-dir does not exist; choose an installed game.'); }

@@ -55,7 +55,7 @@ function pinned(root,value,expected) {
 function sameSet(a,b) { return a.length===b.length&&a.every(x=>typeof x==='string'&&!x.includes('\0'))&&a.length===new Set(a).size&&a.slice().sort().join('\0')===b.slice().sort().join('\0'); }
 /** Strict JSON duplicate keys are rejected at every object before JSON.parse.
  * @param {Buffer} b */
-function strictJson(b) {
+export function strictJson(b) {
     const text=new TextDecoder('utf-8',{fatal:true}).decode(b).replace(/^\uFEFF/,'');
     let i=0;
     function ws(){while(/\s/.test(text[i]??'')&&i<text.length)i++;}

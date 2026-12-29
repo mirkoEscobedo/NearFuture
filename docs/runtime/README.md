@@ -2,6 +2,22 @@
 
 NF-001 records compatibility inputs before any strategic authority is enabled. The observed installation is **unknown / legacy-read-only**. No live campaign hook, save durability, Console event delivery, Nex substitution or G1–G5 gate has passed. The matrix deliberately contains no supported or experimentally supported configuration; inventing a certification would conceal the remaining experiments.
 
+### Quick local check
+
+[Player guide](../first-play.md) · [Return to the game](../first-play.md#return-to-the-game)
+
+If you already have Node 24, open a terminal at the extracted source root. Point the command at your own installation folder and replace the example build with the **exact** version shown by the game. Leave out `--game-version` if unsure. No package installation is needed for this check.
+
+```text
+node tools/runtime-manifest/cli.mjs --summary --game-dir "C:/Games/Starsector" --game-version 0.98.5a-RC10
+```
+
+The check reads a layout with `starsector-core/`, `jre/release`, `vmparams` and `mods/enabled_mods.json`. If a required input is missing, verify the folder. Leave other layouts and existing saves alone. No game starts, no files are uploaded, and the summary writes no report.
+
+The version is your declaration. Even with zero warnings, `unknown` and `legacy-read-only` mean no campaign is approved. You can continue playing solo. Keep RC8 probe and RC10 companion files separate. The synthetic metadata checks do not certify an installation.
+
+### Detailed contributor inventory
+
 Run with Node 24 (built-in modules; no game launch or save access):
 
 ```powershell

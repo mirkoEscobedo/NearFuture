@@ -1,5 +1,18 @@
 # Near Future
 
+**Downloaded the source ZIP?** [Start here for solo play, private groups and optional STRATCOM Market](docs/first-play.md). Keep this folder outside Starsector’s `mods` directory. It contains source code. There is no ready-to-install multiplayer mod in this archive.
+
+| I want to… | Next step |
+| --- | --- |
+| Play solo | Leave your usual Starsector setup unchanged. Skip every build step below. No Near Future account, wallet, STRATCOM or Market is required. |
+| Check my build | [Check compatibility](docs/first-play.md#check-compatibility) with the exact game version. An inventory match alone cannot approve a campaign. |
+| Join friends | [Check the private host’s setup](docs/first-play.md#set-up-private-or-group-play). The companion is an isolated experiment. A group invitation does not connect you to a game. |
+| Explore a market | [Find the optional STRATCOM service](docs/first-play.md#explore-stratcom-and-market) through your operator. A listing or a synthetic purchase cannot transfer cargo into your save. |
+
+## For contributors
+
+[Offline experiments and test instructions](prototypes/README.md)
+
 Near Future is an external strategic-runtime project for Starsector. This foundation contains a Rust synthetic node, a pure data contract crate, a pure Java contract with strict maintained Ed25519 validation, and a minimal Java API adapter. The node reports its build identity; it does not host a world or certify game integration. The roadmap and design are tracked in GitHub issues #1–#4.
 
 ## Pinned tools
