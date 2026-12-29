@@ -52,3 +52,20 @@ test('DTD, duplicate fields, compression and wrong campaign identity refuse with
         writeFileSync(resolve(f.save,'descriptor.xml'),f.descriptor);writeFileSync(resolve(f.save,'campaign.xml'),f.campaign.replace('save_neutral','save_other'));assert.notEqual(inspect(f).status,0);
     }finally{f.close();}
 });
+
+test('RC10 inventory cannot qualify an RC8 recipe or seed',()=>{
+    const f=neutralFixture();
+    try {
+        const updated='0.98.5a-RC10';
+        const descriptor=resolve(f.save,'descriptor.xml');
+        writeFileSync(descriptor,f.descriptor.replace('0.98a-RC8',updated));
+        const mixed=inspect(f);
+        assert.notEqual(mixed.status,0);
+        assert.match(mixed.stderr,/Neutral seed version\/compression mismatch/);
+
+        f.recipe.gameVersion=updated;
+        const relabeled=inspect(f);
+        assert.notEqual(relabeled.status,0);
+        assert.match(relabeled.stderr,/Pinned neutral recipe inspection required/);
+    } finally { f.close(); }
+});

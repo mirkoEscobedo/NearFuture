@@ -1,0 +1,5 @@
+name: ArsenalExchange
+version: 0.1.0-r1
+main: exchange.paper.ArsenalPlugin
+api-version: '1.21.4'
+description: Private synthetic Arsenal freight exchange

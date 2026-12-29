@@ -1,0 +1,5 @@
+# Enable only on a fresh, private disposable Paper server.
+demo-enabled: false
+
+# Use plugins/ArsenalExchange/spool as the private local station exchange.
+file-exchange: false
